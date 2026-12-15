@@ -21,7 +21,7 @@ section{position:relative;overflow:hidden;padding:110px var(--pad)}#inicio{min-h
 <section id=galeria><small>Galeria em vídeo</small><h2>Por dentro <em>do HVS.</em></h2><div class=row><button class=round aria-label=Voltar onclick="move(-1)">←</button><button class=round aria-label=Avançar onclick="move(1)">→</button> Trechos de 8 segundos</div><div class=strip></div></section>
 <dialog><video controls playsinline></video><button class=round aria-label=Fechar onclick="this.parentNode.close()">×</button></dialog>
 <section class=light id=opiniao><small>Google • 4,4 de 5 em 344 avaliações</small><h2></h2><button class=round style="border-color:teal" aria-label="Outra avaliação" onclick="review()">→</button></section>
-<section id=contato><small><i></i> Plantão 24 horas</small><h2>Venha até <em>o HVS.</em></h2><p>SH Mansões Sobradinho, Condomínio Sobradinho Novo, QMS 34, loja 1<br>Sobradinho II, Brasília – DF, 73081-180</p><div class=row><a class="btn mint" href="https://maps.google.com/maps?ftid=0x935a4160bdeb4a0b:0xbb099dec5b286c7e">Como chegar ↗</a><a class=btn href="tel:+556130125443">(61) 3012-5443</a><a class=btn href="https://wa.me/556130125443">WhatsApp ↗</a></div></section><footer><a href="#inicio">HVS 24h ↑</a><a href="https://www.instagram.com/veterinariasobradinho24h/">Instagram ↗</a></footer>
+<section id=contato><small><i></i> Plantão 24 horas</small><h2>Venha até <em>o HVS.</em></h2><p>SH Mansões Sobradinho, Condomínio Sobradinho Novo, QMS 34, loja 1<br>Sobradinho II, Brasília – DF, 73081-180</p><div class=row><a class="btn mint" href="https://maps.google.com/maps?ftid=0x935a4160bdeb4a0b:0xbb099dec5b286c7e">Como chegar ↗</a><a class=btn href="tel:+556130125443">Ligar ↗</a><a class=btn href="https://wa.me/556130125443">WhatsApp (61) 3012-5443 ↗</a></div></section><footer><a href="#inicio">HVS 24h ↑</a><a href="https://www.instagram.com/veterinariasobradinho24h/">Instagram ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
 let page=0,q=0
@@ -29,7 +29,7 @@ function reveal(e){e.classList.remove('enter');void e.offsetWidth;e.classList.ad
 function slide(n){
 page=(page+n+3)%3
 let [a,b,c,d,e]=[['Hospital Veterinário Sobradinho','Cuidado que<br>nunca <em>dorme.</em>','Atendimento veterinário 24 horas, todos os dias, em Sobradinho II, Brasília.','Ligar agora','tel:+556130125443'],['Atendimento domiciliar','O cuidado vai<br><em>até você.</em>','Fale com a equipe para solicitar uma visita veterinária em casa.','Solicitar visita','https://wa.me/556130125443'],['Pet shop','Banho, tosa<br>e <em>carinho.</em>','Consulte os horários disponíveis para o banho e a tosa higiênica do seu pet.','Agendar banho','https://wa.me/556130125443']][page]
-$('article').innerHTML='<small><i></i>'+a+'</small><h1>'+b+'</h1><p>'+c+'</p><div class=row><a class="btn mint" href="'+e+'">'+d+' ↗</a><a class=btn href="#contato">Como chegar ↓</a></div>'
+$('article').innerHTML='<small><i></i>'+a+'</small><h1>'+b+'</h1><p>'+c+'</p><div class=row><a class="btn mint" href="'+e+'">'+d+' ↗</a>'+(page===0?'<a class=btn href="https://wa.me/556130125443">WhatsApp ↗</a>':'')+'<a class=btn href="#contato">Como chegar ↓</a></div>'
 reveal($('article'));$('strong').textContent='0'+(page+1);$('.line b').style.width=(page+1)*100/3+'%';if(n&&!reduced)$('.bg').animate([{scale:1.05},{scale:1}],700)}
 slide(0)
 $('.menu').onclick=()=>$('nav').classList.toggle('open');$('nav').onclick=()=>$('nav').classList.remove('open')
